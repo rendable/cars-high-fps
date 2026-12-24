@@ -11,14 +11,20 @@ the download is built from it by GitHub Actions, and you can build it yourself.
 
 ## Install
 
-1. Download `d3d9.dll` from the [latest release](../../releases/latest).
-2. Open the game folder (Steam: right-click the game, Manage, Browse local files).
-3. If a `d3d9.dll` is already there (dgVoodoo, for example), rename it to
-   `d3d9_next.dll`. It is still used.
-4. Copy the downloaded `d3d9.dll` in and start the game through Steam.
+1. Download `CarsHighFPS.bat` from the [latest release](../../releases/latest).
+2. Close the game and double-click the file. It finds the game by itself.
+3. Pick what you want:
 
-`CarsHighFPS.bat` does the same steps for you. No game file is edited. To
-uninstall, delete the mod's `d3d9.dll` and rename `d3d9_next.dll` back.
+       1. Install high FPS / change FPS
+       2. Remove high FPS
+       3. Install HD menu and HUD textures
+       4. Remove HD textures
+
+`Cars.exe` is never edited. A `d3d9.dll` that is already there (dgVoodoo, for
+example) is renamed to `d3d9_next.dll` and still used.
+
+By hand: rename any existing `d3d9.dll` to `d3d9_next.dll`, then copy the
+release's `d3d9.dll` into the game folder.
 
 ## Settings
 
@@ -42,22 +48,15 @@ this repository:
     gh attestation verify d3d9.dll --repo rendable/cars-high-fps
 
 To build it, install Visual Studio Build Tools with "Desktop development with
-C++", then run `.\build.ps1`. The result is `out\d3d9.dll`.
+C++", then run `.\build.ps1`. The result is `out\d3d9.dll`, which
+`CarsHighFPS.bat` uses instead of downloading when run from the same folder.
 
 ## HD menu and HUD textures (optional)
 
-`hud-pack/Cars-HD-HUD.zip` has 4x menu and HUD textures and 2x fonts and
-collectible icons. It works with or without the frame rate mod. Loading screens
-are unchanged.
-
-1. Download the zip and extract it.
-2. Close the game.
-3. In PowerShell, from the extracted folder, run this with your own game folder:
-
-       powershell -ExecutionPolicy Bypass -File Install-CarsHUD.ps1 -GameDir "C:\Program Files (x86)\Steam\steamapps\common\Cars"
-
-The installer keeps your originals as `Data\*.pak.original`. Add `-Uninstall`
-to the same command to restore them.
+4x menu and HUD textures and 2x fonts and collectible icons, installed with
+option 3 of `CarsHighFPS.bat`. They work with or without high FPS. Loading
+screens are unchanged. The originals are kept as `Data\*.pak.original`, and
+option 4 restores them.
 
 ## What the DLL does
 

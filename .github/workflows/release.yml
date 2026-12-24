@@ -18,6 +18,8 @@ jobs:
         run: |
           .\build.ps1
           (Get-FileHash out\d3d9.dll).Hash | Set-Content out\d3d9.dll.sha256
+          $h = (Get-FileHash out\d3d9.dll).Hash
+          (Get-Content CarsHighFPS.bat) -replace '^\$dllHash = ""$', "`$dllHash = `"$h`"" | Set-Content out\CarsHighFPS.bat -Encoding ascii
       - uses: actions/attest-build-provenance@v2
         with:
           subject-path: out/d3d9.dll
@@ -25,4 +27,4 @@ jobs:
         shell: powershell
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME out\d3d9.dll out\d3d9.dll.sha256 CarsHighFPS.bat --title $env:GITHUB_REF_NAME --notes "Built from this tag by GitHub Actions. SHA256 is in d3d9.dll.sha256."
+        run: gh release create $env:GITHUB_REF_NAME out\d3d9.dll out\d3d9.dll.sha256 out\CarsHighFPS.bat --title $env:GITHUB_REF_NAME --notes "Built from this tag by GitHub Actions. SHA256 is in d3d9.dll.sha256."
