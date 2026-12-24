@@ -1,0 +1,28 @@
+# Builds d3d9.dll from the source in this repository and publishes it, so the
+# download can be traced to the code and to this public build log.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: powershell
+        run: |
+          .\build.ps1
+          (Get-FileHash out\d3d9.dll).Hash | Set-Content out\d3d9.dll.sha256
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: out/d3d9.dll
+      - name: Publish
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME out\d3d9.dll out\d3d9.dll.sha256 CarsHighFPS.bat --title $env:GITHUB_REF_NAME --notes "Built from this tag by GitHub Actions. SHA256 is in d3d9.dll.sha256."
