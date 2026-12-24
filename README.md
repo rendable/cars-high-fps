@@ -12,8 +12,10 @@ the download is built from it by GitHub Actions, and you can build it yourself.
 ## Install
 
 1. Download `CarsHighFPS.bat` from the [latest release](../../releases/latest).
-2. Close the game and double-click the file. It finds the game by itself.
-3. Pick what you want:
+2. Put it in the game folder, next to `Cars.exe` (Steam: right-click the game,
+   Manage, Browse local files).
+3. Close the game and double-click the file.
+4. Pick what you want:
 
        1. Install high FPS / change FPS
        2. Remove high FPS
